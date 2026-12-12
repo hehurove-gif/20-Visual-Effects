@@ -1,0 +1,87 @@
+/* Estilos de text-fx.js. Ajusta los colores a la marca. */
+:root { --fx-accent: #F2A93B; --fx-accent-2: #B8431F; --fx-ease: cubic-bezier(.23, 1, .32, 1); }
+.fx-lectores { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.fx-palabra { display: inline-block; white-space: nowrap; }
+.fx-pieza { display: inline-block; }
+
+/* 01 máquina de escribir */
+.fx[data-fx="typewriter"] .fx-pieza { opacity: 0; }
+.fx[data-fx="typewriter"].fx-on .fx-pieza { animation: fx-aparece 1ms linear calc(var(--i) * 60ms) forwards; }
+.fx[data-fx="typewriter"] .fx-visible::after { content: "|"; color: var(--fx-accent); animation: fx-cursor .8s step-end 6, fx-fuera 1ms linear 4.8s forwards; }
+@keyframes fx-fuera { to { visibility: hidden; } }
+/* 02 revelado vertical */
+.fx[data-fx="mask-rise"] .fx-palabra { overflow: hidden; vertical-align: bottom; padding-bottom: .1em; }
+.fx[data-fx="mask-rise"] .fx-pieza { transform: translateY(110%); }
+.fx[data-fx="mask-rise"].fx-on .fx-pieza { animation: fx-llega .6s var(--fx-ease) calc(var(--i) * 70ms) forwards; }
+/* 04 gradiente en movimiento (se detiene a los 5 s) */
+.fx[data-fx="gradient-flow"] { background: linear-gradient(90deg, var(--fx-accent-2), var(--fx-accent), var(--fx-accent-2)) 0 0 / 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; }
+.fx[data-fx="gradient-flow"].fx-on { animation: fx-gradiente 2.5s linear 2; }
+/* 05 palabra por palabra */
+.fx[data-fx="word-stagger"] .fx-pieza { opacity: 0; transform: translateY(.5em); }
+.fx[data-fx="word-stagger"].fx-on .fx-pieza { animation: fx-llega .5s var(--fx-ease) calc(var(--i) * 80ms) forwards; }
+/* 06 de borroso a nítido */
+.fx[data-fx="blur-in"] .fx-pieza { opacity: 0; filter: blur(10px); }
+.fx[data-fx="blur-in"].fx-on .fx-pieza { animation: fx-enfoca .7s var(--fx-ease) calc(var(--i) * 70ms) forwards; }
+/* 07 rebote por letra */
+.fx[data-fx="letter-bounce"] .fx-pieza { opacity: 0; }
+.fx[data-fx="letter-bounce"].fx-on .fx-pieza { animation: fx-rebote .7s ease calc(var(--i) * 50ms) forwards; }
+/* 08 marcador */
+.fx[data-fx="marker"] { background: linear-gradient(var(--fx-accent), var(--fx-accent)) no-repeat 0 88% / 0 .38em; -webkit-box-decoration-break: clone; box-decoration-break: clone; transition: background-size .9s var(--fx-ease) .2s; }
+.fx[data-fx="marker"].fx-on { background-size: 100% .38em; }
+/* 10 palabra rotativa */
+[data-fx="rotating-word"] { display: inline-block; }
+.fx-gira { animation: fx-gira .4s var(--fx-ease); }
+/* 11 espaciado que se expande */
+.fx[data-fx="tracking"] { opacity: 0; }
+.fx[data-fx="tracking"].fx-on { animation: fx-expande 1s var(--fx-ease) forwards; }
+/* 12 contorno a relleno */
+.fx[data-fx="outline-fill"] { -webkit-text-stroke: 1px currentColor; -webkit-text-fill-color: transparent; background: linear-gradient(var(--fx-accent-2), var(--fx-accent-2)) no-repeat 0 0 / 0 100%; -webkit-background-clip: text; background-clip: text; display: inline-block; }
+.fx[data-fx="outline-fill"].fx-on { animation: fx-rellena 1.4s ease-in-out forwards; }
+/* 13 glitch */
+.fx[data-fx="glitch"] { position: relative; display: inline-block; }
+.fx[data-fx="glitch"].fx-on::before, .fx[data-fx="glitch"].fx-on::after { content: attr(data-text) / ""; position: absolute; inset: 0; opacity: 0; mix-blend-mode: multiply; }
+.fx[data-fx="glitch"].fx-on::before { color: #0ff; animation: fx-glitch .3s steps(2) 3; }
+.fx[data-fx="glitch"].fx-on::after { color: #f0a; animation: fx-glitch .3s steps(2) 3 reverse; }
+/* 14 onda */
+.fx[data-fx="wave"].fx-on .fx-pieza { animation: fx-onda 1s ease-in-out calc(var(--i) * 60ms) 3; }
+/* 15 giro 3D por letra */
+.fx[data-fx="letter-flip"] .fx-pieza { opacity: 0; }
+.fx[data-fx="letter-flip"].fx-on .fx-pieza { animation: fx-flip .6s var(--fx-ease) calc(var(--i) * 60ms) forwards; }
+/* 16 subrayado en onda */
+.fx[data-fx="squiggle"] { position: relative; display: inline-block; padding-bottom: .35em; }
+.fx[data-fx="squiggle"]::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: .3em; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='8'%3E%3Cpath d='M0 4 Q6 0 12 4 T24 4' fill='none' stroke='%23B8431F' stroke-width='2'/%3E%3C/svg%3E") repeat-x left center / auto 100%; clip-path: inset(0 100% 0 0); transition: clip-path 1s var(--fx-ease); }
+.fx[data-fx="squiggle"].fx-on::after { clip-path: inset(0); }
+/* 17 extrusión 3D */
+.fx[data-fx="extrude"].fx-on { animation: fx-extruye .8s var(--fx-ease) forwards; }
+/* 18 golpe de zoom */
+.fx[data-fx="zoom-punch"] { position: relative; display: inline-block; opacity: 0; }
+.fx[data-fx="zoom-punch"].fx-on { animation: fx-golpe .5s var(--fx-ease) forwards; }
+.fx[data-fx="zoom-punch"].fx-on::after { content: ""; position: absolute; inset: -.2em -.4em; border: 2px solid var(--fx-accent); border-radius: 50%; animation: fx-expansiva .7s ease-out .2s both; pointer-events: none; }
+/* 19 tachar y reemplazar: <span data-fx="strike-replace" data-nuevo="Premium">Barato</span> */
+.fx[data-fx="strike-replace"] { text-decoration: line-through 2px transparent; transition: text-decoration-color .5s ease .3s; }
+.fx[data-fx="strike-replace"].fx-on { text-decoration-color: currentColor; }
+[data-fx="strike-replace"]::after { content: " " attr(data-nuevo); color: var(--fx-accent-2); font-weight: 600; }
+.fx[data-fx="strike-replace"]::after { opacity: 0; display: inline-block; white-space: pre; }
+.fx[data-fx="strike-replace"].fx-on::after { animation: fx-aparece .4s ease .9s forwards; }
+/* 20 mitades */
+.fx[data-fx="split-halves"] { position: relative; display: inline-block; color: transparent; }
+.fx[data-fx="split-halves"]::before, .fx[data-fx="split-halves"]::after { content: attr(data-text) / ""; position: absolute; inset: 0; color: var(--fx-color, #1B2A2F); transition: transform .8s var(--fx-ease) .3s; }
+.fx[data-fx="split-halves"]::before { clip-path: inset(0 0 50% 0); transform: translateX(-.4em); }
+.fx[data-fx="split-halves"]::after { clip-path: inset(50% 0 0 0); transform: translateX(.4em); }
+.fx[data-fx="split-halves"].fx-on::before, .fx[data-fx="split-halves"].fx-on::after { transform: none; }
+
+@keyframes fx-aparece { to { opacity: 1; } }
+@keyframes fx-cursor { 50% { opacity: 0; } }
+@keyframes fx-llega { to { opacity: 1; transform: none; } }
+@keyframes fx-gradiente { to { background-position: -200% 0; } }
+@keyframes fx-enfoca { to { opacity: 1; filter: blur(0); } }
+@keyframes fx-rebote { 0% { opacity: 0; transform: translateY(-1em); } 55% { opacity: 1; transform: translateY(.18em); } 75% { transform: translateY(-.1em); } 100% { opacity: 1; transform: none; } }
+@keyframes fx-gira { from { opacity: 0; transform: rotateX(-90deg); } }
+@keyframes fx-expande { from { opacity: 0; letter-spacing: -.05em; } to { opacity: 1; letter-spacing: .25em; } }
+@keyframes fx-rellena { to { background-size: 100% 100%; } }
+@keyframes fx-glitch { 0%, 100% { opacity: 0; } 50% { opacity: .8; transform: translateX(3px); } }
+@keyframes fx-onda { 50% { transform: translateY(-.25em); } }
+@keyframes fx-flip { from { opacity: 0; transform: rotateY(90deg); } to { opacity: 1; transform: none; } }
+@keyframes fx-extruye { to { text-shadow: 1px 1px 0 var(--fx-accent-2), 2px 2px 0 var(--fx-accent-2), 3px 3px 0 var(--fx-accent-2), 4px 4px 0 var(--fx-accent-2), 5px 5px 0 var(--fx-accent-2); } }
+@keyframes fx-golpe { from { opacity: 0; transform: scale(1.6); } to { opacity: 1; transform: none; } }
+@keyframes fx-expansiva { from { opacity: 1; transform: scale(.6); } to { opacity: 0; transform: scale(1.5); } }
