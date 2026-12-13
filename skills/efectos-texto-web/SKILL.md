@@ -21,12 +21,12 @@ Código listo en `assets/`: `text-fx.js`, `text-fx.css` y `demo.html` (ábrelo p
 | 01 | `typewriter` | Escribe letra por letra con cursor | Frase corta, portafolios, tecnología | Titulares largos: obliga a esperar |
 | 02 | `mask-rise` | Cada palabra sube desde una máscara | Titulares editoriales | Párrafos |
 | 03 | `scramble` | Signos al azar hasta formar la palabra | Tecnología, ciberseguridad | Salud, mentoría, legal |
-| 04 | `gradient-flow` | Color que se desplaza | Una palabra de marca | Texto pequeño (contraste) |
+| 04 | `gradient-flow` | Color que se desplaza | Una palabra de marca | Texto pequeño (contraste); degradados ajenos a la marca (se lee como hecho por IA) |
 | 05 | `word-stagger` | Entrada palabra por palabra | Propuesta de valor | Más de 15 palabras |
 | 06 | `blur-in` | De borroso a nítido | Marcas serenas: claridad, bienestar | Bloques grandes (cuesta rendimiento) |
 | 07 | `letter-bounce` | Rebote por letra | Infantil, lúdico | Marcas serias |
 | 08 | `marker` | Trazo de marcatextos | La condición o beneficio clave | Varios en la misma pantalla |
-| 09 | `count-up` | La cifra sube hasta el valor | Prueba social con datos reales | Cifras inventadas o precios |
+| 09 | `count-up` | La cifra sube hasta el valor | Prueba social con datos reales (una sola cifra: `1,500`, `4.9`) | Cifras inventadas, precios, rangos |
 | 10 | `rotating-word` | Alterna palabras (`data-words="a\|b\|c"`) | Varios roles o beneficios | Si deben leerse todos a la vez |
 | 11 | `tracking` | El espaciado se abre | Palabra corta en mayúsculas | Frases |
 | 12 | `outline-fill` | Contorno que se rellena | Títulos grandes | Tipografías finas |

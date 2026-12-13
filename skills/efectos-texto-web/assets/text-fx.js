@@ -27,6 +27,8 @@
       });
       visible.append(caja);
     });
+    // Textos largos escriben más rápido para terminar antes de 5 s.
+    el.style.setProperty('--paso', Math.min(60, 4500 / Math.max(1, i)) + 'ms');
     el.replaceChildren(nodo('fx-lectores', texto), visible);
   }
 
@@ -54,11 +56,15 @@
     },
     'count-up'(el) {
       const final = el.textContent;
-      const meta = Number(final.replace(/[^\d]/g, ''));
+      // Solo una cifra: "24/7" o un rango se quedan como están. Formato es-MX: 1,500.75
+      const partes = final.match(/^(\D*)(\d{1,3}(?:,\d{3})+|\d+)(\.\d+)?(\D*)$/);
+      if (!partes) return;
+      const [, antes, entero, fraccion = '', despues] = partes;
+      const meta = Number(entero.replace(/,/g, '') + fraccion);
       if (!meta) return;
-      const [antes, despues] = [final.match(/^\D*/)[0], final.match(/\D*$/)[0]];
+      const decimales = Math.max(0, fraccion.length - 1);
       animar(1600, (a) => {
-        el.textContent = a === 1 ? final : antes + Math.round(meta * (1 - Math.pow(1 - a, 3))).toLocaleString('es-MX') + despues;
+        el.textContent = a === 1 ? final : antes + (meta * (1 - Math.pow(1 - a, 3))).toLocaleString('es-MX', { minimumFractionDigits: decimales, maximumFractionDigits: decimales }) + despues;
       });
     },
     // data-words="rápido|mejor|fuerte". Una sola vuelta y se queda en la primera.
@@ -66,6 +72,7 @@
       const palabras = (el.dataset.words || '').split('|').filter(Boolean);
       if (!palabras.length) return;
       let i = 0;
+      const pausa = Math.min(1400, 4600 / palabras.length); // la vuelta completa no pasa de 5 s
       const id = setInterval(() => {
         i += 1;
         el.textContent = palabras[i % palabras.length];
@@ -73,7 +80,7 @@
         void el.offsetWidth; // reinicia la animación
         el.classList.add('fx-gira');
         if (i >= palabras.length) clearInterval(id);
-      }, 1400);
+      }, pausa);
     },
   };
 

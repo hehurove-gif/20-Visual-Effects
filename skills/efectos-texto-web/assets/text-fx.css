@@ -6,7 +6,7 @@
 
 /* 01 máquina de escribir */
 .fx[data-fx="typewriter"] .fx-pieza { opacity: 0; }
-.fx[data-fx="typewriter"].fx-on .fx-pieza { animation: fx-aparece 1ms linear calc(var(--i) * 60ms) forwards; }
+.fx[data-fx="typewriter"].fx-on .fx-pieza { animation: fx-aparece 1ms linear calc(var(--i) * var(--paso, 60ms)) forwards; }
 .fx[data-fx="typewriter"] .fx-visible::after { content: "|"; color: var(--fx-accent); animation: fx-cursor .8s step-end 6, fx-fuera 1ms linear 4.8s forwards; }
 @keyframes fx-fuera { to { visibility: hidden; } }
 /* 02 revelado vertical */
